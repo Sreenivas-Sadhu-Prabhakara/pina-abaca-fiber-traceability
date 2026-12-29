@@ -144,3 +144,29 @@ func hasWarn(flags []ReconFlag) bool {
 	}
 	return false
 }
+
+// Trap 11 / partial quantities: when a handover records a quantity on only one
+// side, the step cannot be reconciled. That must be stated, not left as an empty
+// (and so falsely clean) reconciliation that could hide added material.
+func TestPartialQuantitiesNotSilentlyClean(t *testing.T) {
+	r := New()
+	mustOpen(t, r, "LOT-1", "pina")
+	// Each hop records only what it took in, never what it passed on. A jump
+	// from 1000 g to 5000 g between the two must not read as a clean sheet.
+	mustHop(t, r, qhop("LOT-1", StageFiberSource, "2026-02-01", "1000", "g", "", "g"), 2)
+	mustHop(t, r, qhop("LOT-1", StageSpinning, "2026-02-05", "5000", "g", "", "g"), 3)
+
+	v := r.Batch("LOT-1")
+	if len(v.Recon) == 0 {
+		t.Fatalf("a chain with one-sided quantities produced no reconciliation note; an unchecked step must be stated, not left silently clean: %+v", v.Recon)
+	}
+	found := false
+	for _, f := range v.Recon {
+		if strings.Contains(f.Message, "could not be reconciled") {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("expected a 'could not be reconciled' note for the one-sided handover, got %+v", v.Recon)
+	}
+}

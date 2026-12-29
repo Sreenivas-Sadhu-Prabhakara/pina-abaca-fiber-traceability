@@ -267,7 +267,22 @@ func reconcile(hops []HopView) []ReconFlag {
 	}
 	for i := 1; i < len(hops); i++ {
 		prev, cur := hops[i-1], hops[i]
-		if !prev.QtyOut.Recorded() || !cur.QtyIn.Recorded() {
+		prevOut, curIn := prev.QtyOut.Recorded(), cur.QtyIn.Recorded()
+		if !prevOut && !curIn {
+			continue // no amount on either side of this handover
+		}
+		if !prevOut || !curIn {
+			// Only one side of the handover carries an amount, so the step
+			// cannot be reconciled. Say so rather than leave it silent: an
+			// unchecked step read as a clean one is exactly how untracked
+			// material slips in (trap 11).
+			gap := "the amount that left the earlier step was not recorded"
+			if prevOut {
+				gap = "the amount taken in here was not recorded"
+			}
+			flags = append(flags, ReconFlag{Level: "info", Message: fmt.Sprintf(
+				"between %s (entry %d) and %s (entry %d) the quantities could not be reconciled: %s, so a change in amount across this step would not be caught",
+				prev.StageLabel, prev.Seq, cur.StageLabel, cur.Seq, gap)})
 			continue
 		}
 		if prev.QtyOut.Base != cur.QtyIn.Base {
