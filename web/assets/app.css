@@ -20,12 +20,14 @@
 
 .btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
 
-/* small basis chips (statute vs this tool's own convention) */
-.basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
-  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3);
+/* small basis chips. The text stays at a readable ink so it meets contrast at
+   this size; the chip's meaning is carried by its border colour, not by faint
+   coloured text (which a strict accessibility check rightly rejects). */
+.basis { display: inline-block; font-family: var(--mono); font-size: .72rem; padding: 2px 7px;
+  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2);
   vertical-align: middle; }
-.basis.statute { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); }
-.basis.unverified { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.basis.statute { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 45%, var(--line)); }
+.basis.unverified { color: var(--ink-2); border-color: color-mix(in srgb, var(--warn) 60%, var(--line)); }
 
 /* batch list */
 .batchgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
@@ -44,9 +46,9 @@
 .fact.no { border-top-color: var(--warn); }
 .fact .lab { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
 .fact .place { font-weight: 700; font-size: 1rem; margin: 3px 0 4px; color: var(--ink); }
-.fact .state { font-size: .82rem; }
-.fact.yes .state { color: var(--ok); }
-.fact.no .state { color: var(--warn); }
+/* The status is carried by the card's top border colour (green/amber); the note
+   text stays at a readable ink so small text keeps its contrast in both themes. */
+.fact .state { font-size: .82rem; color: var(--ink-2); }
 
 /* the chain of hops, as stacked steps */
 .chain { margin: 8px 0 0; }
