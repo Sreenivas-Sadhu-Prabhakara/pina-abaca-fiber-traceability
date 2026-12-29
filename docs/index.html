@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Pina &amp; Abaca Fibre Traceability · Open MSME</title>
+<meta name="description" content="A free, offline, single-binary tool for pina, jusi and abaca weaving communities: record every hop a fibre batch passes through into one append-only, hash-chained custody log and produce a provenance sheet for buyers and government uniform tenders. Records the RA 9242 place-facts; certifies nothing.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Fibre Traceability <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Pina · jusi · abaca · Philippines</p>
+    <h1>Pina &amp; abaca fibre traceability</h1>
+    <p class="lede">Pina, jusi and abaca pass through many hands — a farmer, a stripper, a knotter, a weaver, a finisher — in many places, usually with no record. This tool keeps that journey in one append-only, hash-chained log on your own machine, and prints a provenance sheet a buyer or a government uniform tender can read. It records facts; it certifies nothing.</p>
+    <div class="who">
+      <span class="pill">Pina &amp; abaca weaving communities, PhilFIDA-linked cooperatives, tropical-fabric suppliers</span>
+      <span class="pill reg">RA 9242 Tropical Fabrics Law</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You open a <strong>batch</strong> — one lot of fibre, an order, a bolt — and record each <strong>hop</strong> it passes through: the stage (fibre source, stripping, knotting, spinning, weaving, finishing), the place it happened, the hands that did it, the date, and the quantity in and out. The record is <strong>append-only</strong>: an entry is never edited or deleted. A mistake is fixed by a <em>correction</em> that references the entry it supersedes, and the original stays on the record, visibly marked.</p>
+    <p>From that log the tool builds a <strong>provenance sheet</strong> for a batch that shows four things, and refuses to hide a gap in any of them:</p>
+    <ul>
+      <li><strong>The RA 9242 place-facts.</strong> Where the fibre was produced, spun or knotted, woven or knitted, and finished — each shown with the place recorded and whether it was marked as being in the Philippines. These are facts, never a pass mark.</li>
+      <li><strong>A quantity reconciliation.</strong> If a hop puts out more than it took in, or takes in more than the hop before it passed on, that is flagged loudly — it means material was added that the record does not account for. A change of form (fibre in grams becoming cloth in centimetres) is stated plainly as <em>not reconciled</em>, never read as clean.</li>
+      <li><strong>Look-alike names.</strong> "Kalibo, Aklan" and "kalibo aklan" are shown side by side as possibly one place, so two spellings never quietly split or merge a provenance.</li>
+      <li><strong>The integrity of the record.</strong> Every entry carries a SHA-256 hash of its own contents and of the entry before it. A single edited field anywhere in the file is detected, and the sheet names the first entry that no longer holds.</li>
+    </ul>
+
+    <h2>Who it's for</h2>
+    <p>Pina and abaca <strong>weaving communities and cooperatives</strong> in the Philippines, PhilFIDA-linked groups, and the small suppliers who sell tropical fabric to buyers and to government uniform tenders that ask, reasonably, <em>where did this come from and who made it?</em> It is for the people doing the weaving, not for a compliance office — one person on one laptop, keeping a record a buyer can trust.</p>
+
+    <h2>What RA 9242 turns on, and what this tool will not say</h2>
+    <p>The <strong>Philippine Tropical Fabrics Law (Republic Act No. 9242, 2004)</strong> defines a tropical fabric as one made of natural fibres <strong>produced, spun, woven or knitted, and finished in the Philippines</strong>, and requires such fabrics for the uniforms of government officials and employees, bought locally. The legal definition turns on <em>where each of those steps happened</em> — which is exactly what this tool records as separate facts.</p>
+    <p>The Act itself sets no minimum fibre percentage. This tool therefore <strong>does not</strong> print a fibre-content percentage, a pass mark, or any claim of PhilFIDA certification. Whether a batch qualifies, and any fibre-content rule in the implementing regulations, is a determination for the buyer and the authority against the <strong>current</strong> rules. PhilFIDA licensing and grading rules, and the RA 9242 implementing rules, were not verified when this tool was written — treat the place-facts as a record to check, not as a verdict.</p>
+
+    <h2>A worked example</h2>
+    <p class="note">The figures below are made up to show the shape of a sheet. They are not real and must not be copied. Start your own record empty.</p>
+    <p>Batch <code>LOT-2026-014</code>, pina, for a barong order. Five hops are recorded, all in Kalibo, Aklan, all marked in the Philippines:</p>
+    <ul>
+      <li>Fibre source — 1.2 kg out</li>
+      <li>Stripping — 1.2 kg in, 0.9 kg out</li>
+      <li>Knotting — 900 g in, 850 g out</li>
+      <li>Weaving — 850 g in, 1200 cm out</li>
+      <li>Finishing — 1300 cm in, 1280 cm out</li>
+    </ul>
+    <p>The sheet reports: all four RA 9242 steps have a recorded place in the Philippines; the record verifies; weaving <em>changed the material's form</em> (850 g in, 1200 cm out) so mass was not reconciled across it; and finishing <em>took in 1300 cm, more than the 1200 cm that left weaving</em> — 100 cm of cloth the record does not explain. The last line is the point: a tool that stayed silent there would be hiding exactly what a buyer needs to see.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o pina-abaca-fiber-traceability .
+./pina-abaca-fiber-traceability
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./pina-abaca-fiber-traceability -addr 127.0.0.1:8137 -data ~/fibre.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your batches and every entry in them. It is written with owner-only permissions, and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. An empty or truncated file is <strong>refused</strong> rather than opened as a new log, because opening it as new would hide the loss.</p>
+    <p>The record holds the names and places of a community's growers and weavers. <strong>It is sensitive.</strong> It is readable by whoever can read that one file and nobody else. No name or identifier appears in an exported filename or in any log line, because <strong>nothing is sent anywhere</strong>: the interface is embedded in the binary, the tool binds to loopback, and it makes no outbound network call of any kind — no account, no telemetry, no update check, no third-party script or font, no connection to any government portal.</p>
+
+    <h2>Scope &amp; accuracy — what it does <em>not</em> do</h2>
+    <ul>
+      <li>It does <strong>not</strong> certify a fabric, grade it, or make anyone RA 9242-compliant. It records facts and shows gaps.</li>
+      <li>It does <strong>not</strong> print a fibre-content percentage or a pass mark, and it makes no PhilFIDA claim.</li>
+      <li>It does <strong>not</strong> verify that a place marked "in the Philippines" really is — that is the maker's assertion, recorded as such.</li>
+      <li>It does <strong>not</strong> sync between devices or machines. One record lives in one file on one machine; copy the file to move it.</li>
+      <li>It does <strong>not</strong> upload or hold any document or photograph.</li>
+    </ul>
+
+    <h2>The rules it names</h2>
+    <p>Republic Act No. 9242 (2004), the Philippine Tropical Fabrics Law — full text at <code>lawphil.net/statutes/repacts/ra2004/ra_9242_2004.html</code>. The definition and the government-uniform requirement are quoted above; the implementing rules and PhilFIDA's own rules are the parts this tool deliberately does not assert. This tool is part of <strong>Open MSME</strong>, free software for micro and small businesses in India and the Philippines.</p>
+
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your record stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

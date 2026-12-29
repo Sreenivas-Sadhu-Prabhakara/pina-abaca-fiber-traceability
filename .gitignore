@@ -1,0 +1,17 @@
+# the built binary
+/pina-abaca-fiber-traceability
+/pina-abaca-fiber-traceability.exe
+
+# the custody log — this is a business's own provenance record, never commit it
+*-data.json
+*-data.json.tmp-*
+*-register.csv
+*-provenance.csv
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+.tmp/

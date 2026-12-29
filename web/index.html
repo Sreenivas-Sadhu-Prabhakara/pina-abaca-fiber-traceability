@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Pina &amp; Abaca Fibre Traceability · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Fibre Traceability <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your record is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Pina · jusi · abaca · Philippines</p>
+    <h1>Pina &amp; abaca fibre traceability</h1>
+    <p class="lede">Record each hop a fibre batch passes through — the source, the stripping, the knotting, the weaving, the finishing — into one append-only, hash-chained record, and produce a provenance sheet a buyer or a government uniform tender can read. It records facts; it certifies nothing.</p>
+    <div class="who">
+      <span class="pill">Pina &amp; abaca weaving communities, PhilFIDA-linked cooperatives, tropical-fabric suppliers</span>
+      <span class="pill reg">RA 9242 Tropical Fabrics Law</span>
+      <span class="pill">Runs on your machine · nothing is sent anywhere</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="batches" aria-pressed="true">Batches</button>
+    <button type="button" data-tab="sheet" aria-pressed="false">Provenance sheet</button>
+    <button type="button" data-tab="record" aria-pressed="false">Record a hop</button>
+    <button type="button" data-tab="correct" aria-pressed="false">Correct an entry</button>
+    <button type="button" data-tab="audit" aria-pressed="false">Audit log</button>
+    <button type="button" data-tab="about" aria-pressed="false">About &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── batches ───────── -->
+  <section class="card panel" id="panel-batches">
+    <h2>Batches</h2>
+    <p class="hint">A batch is one lot of fibre you are tracing — an order, a bolt, a season's gathering. Open it once with an identifier of your own, then record each hop against it. A batch identifier typed two ways is caught, so one lot never splits into two.</p>
+    <div id="batch-list"></div>
+    <p class="empty" id="batch-empty" hidden>No batches yet. Open one below.</p>
+
+    <h3 class="sub">Open a new batch</h3>
+    <form id="open-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="o-id">Batch identifier <span class="hint">a lot number, an order number, your own code</span></label>
+          <div class="inp"><input type="text" id="o-id" required placeholder="LOT-2026-014" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="o-fiber">Fibre <span class="hint">pina, jusi, abaca, a blend, your own words</span></label>
+          <div class="inp"><input type="text" id="o-fiber" required placeholder="pina" maxlength="120"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-title">What it is for <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="o-title" placeholder="Barong order for a provincial office" maxlength="200"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Open this batch</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── provenance sheet ───────── -->
+  <section class="card panel" id="panel-sheet" hidden>
+    <div class="selectrow">
+      <div class="field">
+        <label for="sheet-batch">Batch</label>
+        <select id="sheet-batch"></select>
+      </div>
+    </div>
+    <div class="btnrow">
+      <a class="btn ghost" id="sheet-export" href="#">Download this batch (CSV)</a>
+      <button class="btn ghost" type="button" id="sheet-print">Print the sheet</button>
+      <button class="btn ghost" type="button" id="sheet-seal">Seal this batch</button>
+    </div>
+    <div id="sheet-body">
+      <p class="empty">Choose a batch to see its provenance.</p>
+    </div>
+  </section>
+
+  <!-- ───────── record a hop ───────── -->
+  <section class="card panel" id="panel-record" hidden>
+    <h2>Record a hop</h2>
+    <p class="hint">One step in the batch's journey. It is written to the record as it stands and cannot be edited afterwards — a mistake is fixed under "Correct an entry", which adds a new entry and keeps the old one visible.</p>
+    <form id="hop-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="h-batch">Batch</label>
+          <select id="h-batch"></select>
+        </div>
+        <div class="field">
+          <label for="h-stage">Stage</label>
+          <select id="h-stage"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="h-date">Date it happened <span class="hint">the day of the step, not today</span></label>
+        <div class="inp"><input type="date" id="h-date" required></div>
+      </div>
+      <h3 class="sub">Where</h3>
+      <p class="hint">The legal definition of a Philippine tropical fabric under RA 9242 turns on where each step happened, so the place is recorded as a fact. Tick "in the Philippines" only when it truly is — the tool never guesses it from the name.</p>
+      <div class="row3">
+        <div class="field">
+          <label for="h-barangay">Barangay <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="h-barangay" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="h-muni">Municipality / city</label>
+          <div class="inp"><input type="text" id="h-muni" placeholder="Kalibo" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="h-province">Province</label>
+          <div class="inp"><input type="text" id="h-province" placeholder="Aklan" maxlength="120"></div>
+        </div>
+      </div>
+      <label class="field checkline"><input type="checkbox" id="h-inph"> This place is in the Philippines</label>
+      <h3 class="sub">Who</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="h-actor">Person or group <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="h-actor" placeholder="Nanay Ria's weaving group" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="h-role">Their role <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="h-role" placeholder="weaver" maxlength="120"></div>
+        </div>
+      </div>
+      <h3 class="sub">How much <span class="hint">optional, but it lets the sheet catch untracked material</span></h3>
+      <div class="row2">
+        <div class="field">
+          <label for="h-qtyin">Quantity in</label>
+          <div class="inp has-suf"><input type="text" id="h-qtyin" inputmode="decimal" placeholder="1.2"><span class="suf"><select id="h-qtyin-unit" aria-label="unit in"></select></span></div>
+        </div>
+        <div class="field">
+          <label for="h-qtyout">Quantity out</label>
+          <div class="inp has-suf"><input type="text" id="h-qtyout" inputmode="decimal" placeholder="1.05"><span class="suf"><select id="h-qtyout-unit" aria-label="unit out"></select></span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="h-notes">Notes <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="h-notes" maxlength="500"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record this hop</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── correct ───────── -->
+  <section class="card panel" id="panel-correct" hidden>
+    <h2>Correct an entry</h2>
+    <p class="hint">A correction does not change or remove the original — it adds a new entry that supersedes it, and the original stays on the record, marked. Pick the hop to correct, fix the fields, and give the reason.</p>
+    <form id="correct-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="c-batch">Batch</label>
+          <select id="c-batch"></select>
+        </div>
+        <div class="field">
+          <label for="c-entry">Hop to correct</label>
+          <select id="c-entry"></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="c-stage">Stage</label>
+          <select id="c-stage"></select>
+        </div>
+        <div class="field">
+          <label for="c-date">Date it happened</label>
+          <div class="inp"><input type="date" id="c-date" required></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="c-barangay">Barangay</label>
+          <div class="inp"><input type="text" id="c-barangay" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="c-muni">Municipality / city</label>
+          <div class="inp"><input type="text" id="c-muni" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="c-province">Province</label>
+          <div class="inp"><input type="text" id="c-province" maxlength="120"></div>
+        </div>
+      </div>
+      <label class="field checkline"><input type="checkbox" id="c-inph"> This place is in the Philippines</label>
+      <div class="row2">
+        <div class="field">
+          <label for="c-actor">Person or group</label>
+          <div class="inp"><input type="text" id="c-actor" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="c-role">Their role</label>
+          <div class="inp"><input type="text" id="c-role" maxlength="120"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="c-qtyin">Quantity in</label>
+          <div class="inp has-suf"><input type="text" id="c-qtyin" inputmode="decimal"><span class="suf"><select id="c-qtyin-unit" aria-label="unit in"></select></span></div>
+        </div>
+        <div class="field">
+          <label for="c-qtyout">Quantity out</label>
+          <div class="inp has-suf"><input type="text" id="c-qtyout" inputmode="decimal"><span class="suf"><select id="c-qtyout-unit" aria-label="unit out"></select></span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-notes">Notes</label>
+        <div class="inp"><input type="text" id="c-notes" maxlength="500"></div>
+      </div>
+      <div class="field">
+        <label for="c-reason">Reason for the correction <span class="hint">recorded on the entry</span></label>
+        <div class="inp"><input type="text" id="c-reason" required placeholder="municipality typed wrongly" maxlength="500"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record this correction</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── audit log ───────── -->
+  <section class="card panel" id="panel-audit" hidden>
+    <h2>Audit log</h2>
+    <p class="hint">Every entry ever written to a batch, in the order it was recorded, superseded ones included. Each carries its own hash and the hash of the entry before it; "Check the record" re-walks the whole chain and names the first entry that does not hold.</p>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="verify-run">Check the record</button>
+    </div>
+    <div id="verify-result"></div>
+    <div class="selectrow">
+      <div class="field">
+        <label for="audit-batch">Batch</label>
+        <select id="audit-batch"></select>
+      </div>
+    </div>
+    <div id="audit-body"></div>
+  </section>
+
+  <!-- ───────── about & data ───────── -->
+  <section class="card panel" id="panel-about" hidden>
+    <h2>About &amp; data</h2>
+
+    <h3 class="sub">Letterhead</h3>
+    <p class="hint">A name printed at the top of a provenance sheet — your cooperative or company. It is a label only; it is not part of any entry's hash and changes nothing about a batch's record.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="org-name">Name on the sheet</label>
+        <div class="inp"><input type="text" id="org-name" maxlength="200" placeholder="Aklan Pina Weavers' Cooperative"></div>
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <div class="btnrow"><button class="btn primary" type="button" id="org-save">Save</button></div>
+      </div>
+    </div>
+
+    <h3 class="sub">What RA 9242 turns on</h3>
+    <div class="ra-note">
+      <p>The <strong>Philippine Tropical Fabrics Law (Republic Act No. 9242, 2004)</strong> defines a tropical fabric as one made of natural fibres <strong>produced, spun, woven or knitted, and finished in the Philippines</strong>, and requires such fabrics for the uniforms of government officials and employees. The definition turns on <em>where each of those steps happened</em>.</p>
+      <p>This tool records those four places as separate facts and shows them on the provenance sheet. It does <strong>not</strong> print a pass mark, a fibre-content percentage, or any claim of PhilFIDA certification. Whether a batch qualifies, and any fibre-content rule in the implementing regulations, is a determination for the buyer and the authority against the <strong>current</strong> rules — which this tool has not verified. <span class="basis unverified">implementing rules not verified</span></p>
+    </div>
+
+    <h3 class="sub">Export the whole record</h3>
+    <p class="hint">One CSV of every entry in every batch, with the hashes, so a buyer can re-verify the chain independently in any spreadsheet.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="export-all" href="api/register.csv" download="fibre-custody-log.csv">Download the custody log</a>
+    </div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file, written with owner-only permissions. Back it up by copying that file. The record is the owner's; its grower and weaver names are read by nobody but whoever can read this file. No name or identifier ever appears in an exported filename or in a log line sent anywhere, because nothing is sent anywhere.</p>
+    <pre class="plain" tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">Other textile tools in Open MSME</h3>
+    <p class="hint">This tool traces fibre provenance. These siblings do neighbouring jobs; it does not duplicate them. Plain text to copy into your own browser — the tool makes no outbound request.</p>
+    <pre class="plain" tabindex="0">Textile Unit-Costing Calculator
+  https://sreenivas-sadhu-prabhakara.github.io/fabric-saree-costing/
+GI Textile Authenticity QR Passport
+  https://sreenivas-sadhu-prabhakara.github.io/gi-textile-authenticity-qr-passport/
+Handloom Piece-Rate Wage Register
+  https://sreenivas-sadhu-prabhakara.github.io/handloom-piece-rate-wage-register/
+Loom Production &amp; Efficiency Tracker
+  https://sreenivas-sadhu-prabhakara.github.io/loom-production-efficiency-tracker/</pre>
+
+    <h3 class="sub">Official references</h3>
+    <p class="hint">This tool has no connection to any government system and never contacts one.</p>
+    <pre class="plain" tabindex="0">Republic Act No. 9242 (full text)
+  https://lawphil.net/statutes/repacts/ra2004/ra_9242_2004.html
+Philippine Fiber Industry Development Authority (PhilFIDA)
+  https://philfida.da.gov.ph
+Department of Trade and Industry
+  https://www.dti.gov.ph</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your record stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

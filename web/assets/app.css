@@ -1,0 +1,115 @@
+/* Pina & abaca fibre traceability — the components the shared kit does not
+   carry: the tab strip, the provenance chain of steps, the RA 9242 fact grid,
+   the reconciliation and integrity notices and the audit rows. Everything is
+   built from the kit's own tokens so light and dark both work, and no size is
+   ever set through an inline style attribute (a strict CSP drops those), only
+   through classes. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 8px; font-size: .98rem; }
+.panel > p.hint, .panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 74ch; margin: 0 0 12px; }
+.empty { font-size: .9rem; color: var(--ink-3); }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.flash ul { margin: 6px 0 0; padding-left: 18px; }
+
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+/* small basis chips (statute vs this tool's own convention) */
+.basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px;
+  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3);
+  vertical-align: middle; }
+.basis.statute { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); }
+.basis.unverified { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+
+/* batch list */
+.batchgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.batchcard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 14px 16px; border-left: 3px solid var(--line-2); }
+.batchcard.ok { border-left-color: var(--ok); }
+.batchcard h3 { margin: 0 0 2px; font-size: 1rem; }
+.batchcard .meta { font-size: .8rem; color: var(--ink-3); margin: 0 0 10px; }
+.batchcard .fiber { font-weight: 600; color: var(--ink-2); }
+
+/* RA 9242 fact grid */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 6px 0 4px; }
+.fact { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 13px 15px; border-top: 3px solid var(--line-2); }
+.fact.yes { border-top-color: var(--ok); }
+.fact.no { border-top-color: var(--warn); }
+.fact .lab { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.fact .place { font-weight: 700; font-size: 1rem; margin: 3px 0 4px; color: var(--ink); }
+.fact .state { font-size: .82rem; }
+.fact.yes .state { color: var(--ok); }
+.fact.no .state { color: var(--warn); }
+
+/* the chain of hops, as stacked steps */
+.chain { margin: 8px 0 0; }
+.step { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 14px 16px; margin: 10px 0; border-left: 3px solid var(--tool); }
+.step.superseded { border-left-color: var(--line-2); opacity: .72; }
+.step.correction { border-left-color: var(--warn); }
+.step .head { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.step .head .stage { font-weight: 700; }
+.step .head .seq { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+.step .head .when { font-family: var(--mono); font-size: .78rem; color: var(--ink-2); margin-left: auto; }
+.step dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; margin: 11px 0 0; }
+.step dl div { min-width: 0; }
+.step dt { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.step dd { margin: 1px 0 0; font-size: .88rem; overflow-wrap: anywhere; }
+.step .tagline { font-size: .76rem; color: var(--ink-3); margin: 8px 0 0; }
+.step .correctnote { font-size: .8rem; color: var(--warn); margin: 8px 0 0; }
+
+/* notices (reconciliation, integrity, look-alikes) */
+.notice { font-size: .86rem; border-radius: 8px; padding: 11px 14px; margin: 8px 0;
+  border: 1px solid var(--line); border-left: 3px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.notice.warn { border-left-color: var(--bad); color: var(--bad); }
+.notice.info { border-left-color: var(--warn); }
+.notice.good { border-left-color: var(--ok); color: var(--ok); }
+
+.ra-note { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 13px 15px; margin: 4px 0 14px; font-size: .85rem; color: var(--ink-2); border-top: 3px solid var(--tool); }
+.ra-note strong { color: var(--ink); }
+
+/* audit rows */
+.logrow { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 13px; margin: 7px 0; }
+.logrow .top { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; font-size: .85rem; }
+.logrow .kind { font-family: var(--mono); font-size: .72rem; padding: 2px 7px; border-radius: 5px;
+  border: 1px solid var(--line-2); color: var(--ink-2); }
+.logrow .kind.correct { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.logrow .kind.seal { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 40%, var(--line)); }
+.logrow .hash { font-family: var(--mono); font-size: .68rem; color: var(--ink-3); overflow-wrap: anywhere; margin-left: auto; }
+.logrow .detail { font-size: .82rem; color: var(--ink-3); margin: 4px 0 0; overflow-wrap: anywhere; }
+
+.sheethead { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 16px 18px; margin: 4px 0 16px; border-top: 3px solid var(--tool); }
+.sheethead h2 { margin: 0 0 3px; }
+.sheethead .sub2 { font-size: .86rem; color: var(--ink-2); }
+.sheethead .org { font-size: .8rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+
+pre.plain { overflow-wrap: anywhere; white-space: pre-wrap; }
+#data-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26ch; }
+
+.selectrow { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0 0 14px; }
+.checkline { display: flex; align-items: center; gap: 9px; font-size: .9rem; color: var(--ink-2); }
+.checkline input { flex: none; }
+
+@media (max-width: 620px) {
+  .row2, .row3 { grid-template-columns: 1fr; }
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+  .step .head .when { margin-left: 0; width: 100%; }
+  .logrow .hash { margin-left: 0; width: 100%; }
+}
+
+@media print {
+  .tabs, .flash, .btnrow, .topbar .themer, .topbar .home { display: none; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .step, .fact, .ra-note, .sheethead { break-inside: avoid; }
+  .panel p.hint { display: none; }
+}
